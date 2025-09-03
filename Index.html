@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScreenTime Manager - Reduce Your Digital Dependency</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.1"/><path d="M0 0L100 100" stroke="%234361ee" stroke-width="2" opacity="0.2"/></svg>');
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--dark);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Dashboard Section */
+        .dashboard {
+            padding: 5rem 0;
+            background-color: #f5f7ff;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        /* Tips Section */
+        .tips {
+            padding: 5rem 0;
+            background-color: white;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .tip-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tip-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .timer-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon">⏱</span>
+                    <span>ScreenTime Manager</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#tips">Tips</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Take Control of Your Screen Time</h1>
+            <p>Reduce digital distraction, improve productivity, and reclaim your time with our intuitive screen time management tools.</p>
+            <a href="#dashboard" class="btn">Get Started Now</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Track Usage</h3>
+                    <p>Monitor your screen time across devices with detailed analytics and reports.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Set Limits</h3>
+                    <p>Establish healthy boundaries with customizable time limits for apps and websites.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Smart Reminders</h3>
+                    <p>Receive notifications when you're approaching your daily screen time limits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Your Screen Time Dashboard</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Today's Screen Time</h3>
+                    <div class="stat-value" id="today-time">3h 42m</div>
+                    <p>Goal: 4 hours</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Productivity Score</h3>
+                    <div class="stat-value" id="productivity-score">76%</div>
+                    <p>+12% from yesterday</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Most Used App</h3>
+                    <div class="stat-value" id="top-app">Browser</div>
+                    <p>1h 23m today</p>
+                </div>
+            </div>
+            
+            <div class="timer-controls">
+                <button class="btn" id="start-timer">Start Focus Timer</button>
+                <button class="btn" style="background-color: var(--secondary);" id="set-goal">Set Daily Goal</button>
+                <button class="btn" style="background-color: var(--accent);" id="view-report">View Weekly Report</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips" id="tips">
+        <div class="container">
+            <h2 class="section-title">Tips to Reduce Screen Time</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>Schedule Tech-Free Time</h3>
+                    <p>Designate specific times during your day when you'll avoid screens completely, such as during meals or the first hour after waking up.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Use Grayscale Mode</h3>
+                    <p>Switching your display to grayscale makes screens less stimulating and can reduce your desire to endlessly scroll.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Create Phone-Free Zones</h3>
+                    <p>Keep certain areas of your home, like the bedroom, completely free from screens to improve sleep and relaxation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Us</h3>
+                    <p>ScreenTime Manager is dedicated to helping people build healthier relationships with technology through awareness and intentional use.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#features">Features</a></p>
+                    <p><a href="#dashboard">Dashboard</a></p>
+                    <p><a href="#tips">Tips</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p>Email: info@screentimemanager.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 ScreenTime Manager. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Basic functionality for the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Timer functionality
+            const startTimerBtn = document.getElementById('start-timer');
+            let timerActive = false;
+            let timerInterval;
+            
+            startTimerBtn.addEventListener('click', function() {
+                if (!timerActive) {
+                    timerActive = true;
+                    startTimerBtn.textContent = 'Stop Focus Timer';
+                    startTimerBtn.style.backgroundColor = '#dc3545';
+                    
+                    // Simulate timer functionality
+                    let minutes = 0;
+                    timerInterval = setInterval(function() {
+                        minutes++;
+                        // In a real app, this would update a timer display
+                    }, 60000);
+                } else {
+                    timerActive = false;
+                    startTimerBtn.textContent = 'Start Focus Timer';
+                    startTimerBtn.style.backgroundColor = '';
+                    clearInterval(timerInterval);
+                    alert('Focus session completed! You focused for 25 minutes.');
+                }
+            });
+            
+            // Set goal button
+            const setGoalBtn = document.getElementById('set-goal');
+            setGoalBtn.addEventListener('click', function() {
+                const newGoal = prompt('Enter your daily screen time goal in hours:', '4');
+                if (newGoal && !isNaN(newGoal)) {
+                    alert(`Daily goal set to ${newGoal} hours!`);
+                }
+            });
+            
+            // View report button
+            const viewReportBtn = document.getElementById('view-report');
+            viewReportBtn.addEventListener('click', function() {
+                alert('Weekly report feature would show detailed analytics here.');
+            });
+        });
+    </script>
+</body>
+</html>
