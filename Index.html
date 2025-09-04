@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScreenTime Manager - Reduce Your Digital Dependency</title>
+    <title>BioShield - Advanced Biometric Spoofing Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Global Styles */
         :root {
-            --primary: #4361ee;
-            --secondary: #3a0ca3;
-            --accent: #4cc9f0;
+            --primary: #1a73e8;
+            --secondary: #0d47a1;
+            --accent: #e53935;
             --light: #f8f9fa;
-            --dark: #212529;
-            --success: #4bb543;
-            --warning: #ffcc00;
-            --danger: #dc3545;
+            --dark: #202124;
+            --gray: #5f6368;
+            --success: #34a853;
+            --warning: #f9ab00;
         }
         
         * {
@@ -25,45 +25,45 @@
         }
         
         body {
-            background-color: #f5f7ff;
+            background-color: #f5f7fa;
             color: var(--dark);
             line-height: 1.6;
         }
         
         .container {
-            width: 90%;
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 0 20px;
         }
         
-        /* Header Styles */
+        /* Header & Navigation */
         header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1rem 0;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
         
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 15px 0;
         }
         
         .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
             display: flex;
             align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
         }
         
-        .logo-icon {
+        .logo i {
             margin-right: 10px;
-            font-size: 2rem;
+            font-size: 1.8rem;
         }
         
         .nav-links {
@@ -72,178 +72,315 @@
         }
         
         .nav-links li {
-            margin-left: 2rem;
+            margin-left: 30px;
         }
         
         .nav-links a {
-            color: white;
             text-decoration: none;
+            color: var(--gray);
             font-weight: 500;
-            transition: opacity 0.3s;
+            transition: color 0.3s;
         }
         
         .nav-links a:hover {
-            opacity: 0.8;
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+            margin-right: 15px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: rgba(26, 115, 232, 0.1);
         }
         
         /* Hero Section */
         .hero {
-            padding: 4rem 0;
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
             text-align: center;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%234361ee" opacity="0.1"/><path d="M0 0L100 100" stroke="%234361ee" stroke-width="2" opacity="0.2"/></svg>');
         }
         
         .hero h1 {
             font-size: 3rem;
-            margin-bottom: 1rem;
-            color: var(--secondary);
+            margin-bottom: 20px;
+            color: var(--dark);
         }
         
         .hero p {
             font-size: 1.2rem;
+            color: var(--gray);
             max-width: 700px;
-            margin: 0 auto 2rem;
-            color: var(--dark);
+            margin: 0 auto 40px;
         }
         
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 1.5rem;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-weight: 600;
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .demo-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .demo-tabs {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+        
+        .demo-tab {
+            padding: 10px 20px;
             cursor: pointer;
-            text-decoration: none;
-            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
         }
         
-        .btn:hover {
-            background-color: var(--secondary);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        .demo-tab.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .demo-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .demo-description {
+            flex: 1;
+            padding-right: 20px;
+        }
+        
+        .demo-visual {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .demo-visual img {
+            max-width: 100%;
+            border-radius: 8px;
         }
         
         /* Features Section */
         .features {
-            padding: 5rem 0;
+            padding: 80px 0;
             background-color: white;
         }
         
         .section-title {
             text-align: center;
-            margin-bottom: 3rem;
-            color: var(--secondary);
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
         }
         
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 30px;
         }
         
         .feature-card {
-            background-color: var(--light);
+            background: #f8f9fa;
             border-radius: 10px;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
+            padding: 30px;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
         
         .feature-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
         }
         
         .feature-icon {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
-        
-        /* Dashboard Section */
-        .dashboard {
-            padding: 5rem 0;
-            background-color: #f5f7ff;
-        }
-        
-        .stats-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-        }
-        
-        .stat-card {
-            background: white;
-            border-radius: 10px;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        }
-        
-        .stat-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin: 0.5rem 0;
-        }
-        
-        .timer-controls {
+            background-color: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
             display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
         }
         
-        /* Tips Section */
-        .tips {
-            padding: 5rem 0;
-            background-color: white;
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
         }
         
-        .tips-grid {
+        /* Biometric Types */
+        .biometric-types {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .biometric-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 30px;
         }
         
-        .tip-card {
-            background-color: var(--light);
+        .biometric-card {
+            background: white;
             border-radius: 10px;
-            padding: 2rem;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
         
-        .tip-card h3 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
+        .biometric-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .biometric-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .biometric-card:hover .biometric-image img {
+            transform: scale(1.05);
+        }
+        
+        .biometric-content {
+            padding: 20px;
+        }
+        
+        .biometric-content h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
         }
         
         /* Footer */
         footer {
             background-color: var(--dark);
             color: white;
-            padding: 3rem 0 1rem;
+            padding: 60px 0 30px;
         }
         
-        .footer-content {
+        .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
         }
         
-        .footer-section h3 {
-            margin-bottom: 1.5rem;
+        .footer-column h3 {
+            margin-bottom: 20px;
             font-size: 1.2rem;
         }
         
-        .footer-bottom {
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
             text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
         }
         
         /* Responsive Design */
@@ -253,10 +390,24 @@
             }
             
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: 2.2rem;
             }
             
-            .timer-controls {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .demo-content {
+                flex-direction: column;
+            }
+            
+            .demo-description {
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .cta-buttons {
                 flex-direction: column;
                 align-items: center;
             }
@@ -264,20 +415,26 @@
     </style>
 </head>
 <body>
-    <!-- Header -->
+    <!-- Header & Navigation -->
     <header>
         <div class="container">
             <nav>
                 <div class="logo">
-                    <span class="logo-icon">⏱</span>
-                    <span>ScreenTime Manager</span>
+                    <i class="fas fa-shield-alt"></i>
+                    <span>BioShield</span>
                 </div>
                 <ul class="nav-links">
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#dashboard">Dashboard</a></li>
-                    <li><a href="#tips">Tips</a></li>
-                    <li><a href="#about">About</a></li>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="#">Technology</a></li>
+                    <li><a href="#">Research</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Contact</a></li>
                 </ul>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-outline">Sign In</a>
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                </div>
             </nav>
         </div>
     </header>
@@ -285,157 +442,241 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Take Control of Your Screen Time</h1>
-            <p>Reduce digital distraction, improve productivity, and reclaim your time with our intuitive screen time management tools.</p>
-            <a href="#dashboard" class="btn">Get Started Now</a>
+            <h1>Advanced Biometric Spoofing Detection</h1>
+            <p>Protect your systems from fingerprint, facial, and voice spoofing attacks with our cutting-edge AI-powered security platform.</p>
+            
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary">Request a Demo</a>
+                <a href="#" class="btn btn-outline">Learn More</a>
+            </div>
+            
+            <div class="demo-container">
+                <div class="demo-tabs">
+                    <div class="demo-tab active">Fingerprint</div>
+                    <div class="demo-tab">Facial Recognition</div>
+                    <div class="demo-tab">Voice Analysis</div>
+                </div>
+                
+                <div class="demo-content">
+                    <div class="demo-description">
+                        <h3>Real-time Fingerprint Spoof Detection</h3>
+                        <p>Our advanced algorithms analyze ridge patterns, minutiae points, and texture characteristics to distinguish between real fingerprints and sophisticated spoofing attempts using silicone molds, printed patterns, or synthetic materials.</p>
+                        <p>Detection accuracy: <strong>98.7%</strong></p>
+                        <p>False positive rate: <strong>&lt; 1.2%</strong></p>
+                    </div>
+                    <div class="demo-visual">
+                        <img src="https://placehold.co/400x300/1a73e8/ffffff?text=Fingerprint+Analysis" alt="Fingerprint Analysis Demo">
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="features" id="features">
+    <section class="features">
         <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h3>Track Usage</h3>
-                    <p>Monitor your screen time across devices with detailed analytics and reports.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⏰</div>
-                    <h3>Set Limits</h3>
-                    <p>Establish healthy boundaries with customizable time limits for apps and websites.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔔</div>
-                    <h3>Smart Reminders</h3>
-                    <p>Receive notifications when you're approaching your daily screen time limits.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Dashboard Section -->
-    <section class="dashboard" id="dashboard">
-        <div class="container">
-            <h2 class="section-title">Your Screen Time Dashboard</h2>
-            <div class="stats-container">
-                <div class="stat-card">
-                    <h3>Today's Screen Time</h3>
-                    <div class="stat-value" id="today-time">3h 42m</div>
-                    <p>Goal: 4 hours</p>
-                </div>
-                <div class="stat-card">
-                    <h3>Productivity Score</h3>
-                    <div class="stat-value" id="productivity-score">76%</div>
-                    <p>+12% from yesterday</p>
-                </div>
-                <div class="stat-card">
-                    <h3>Most Used App</h3>
-                    <div class="stat-value" id="top-app">Browser</div>
-                    <p>1h 23m today</p>
-                </div>
+            <div class="section-title">
+                <h2>Comprehensive Protection</h2>
+                <p>Our multi-layered approach ensures robust security against various biometric spoofing techniques</p>
             </div>
             
-            <div class="timer-controls">
-                <button class="btn" id="start-timer">Start Focus Timer</button>
-                <button class="btn" style="background-color: var(--secondary);" id="set-goal">Set Daily Goal</button>
-                <button class="btn" style="background-color: var(--accent);" id="view-report">View Weekly Report</button>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <h3>Fingerprint Liveness Detection</h3>
+                    <p>Detect synthetic fingerprints, silicone molds, and printed patterns using advanced texture analysis and deep learning algorithms.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <h3>Facial Anti-Spoofing</h3>
+                    <p>Identify photo/video replay attacks and 3D masks with our real-time facial liveness detection that analyzes micro-movements and texture.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Voice Spoof Prevention</h3>
+                    <p>Protect against deepfake voices and replay attacks with our spectral analysis and vocal tract modeling technology.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Adaptive AI Engine</h3>
+                    <p>Our machine learning models continuously evolve to detect new spoofing techniques as they emerge.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Real-time Processing</h3>
+                    <p>Sub-second analysis ensures seamless user experience without compromising security.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Enterprise-grade Security</h3>
+                    <p>End-to-end encryption, privacy compliance, and secure data handling for organizations of all sizes.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Tips Section -->
-    <section class="tips" id="tips">
+    <!-- Biometric Types Section -->
+    <section class="biometric-types">
         <div class="container">
-            <h2 class="section-title">Tips to Reduce Screen Time</h2>
-            <div class="tips-grid">
-                <div class="tip-card">
-                    <h3>Schedule Tech-Free Time</h3>
-                    <p>Designate specific times during your day when you'll avoid screens completely, such as during meals or the first hour after waking up.</p>
+            <div class="section-title">
+                <h2>Multi-Modal Biometric Analysis</h2>
+                <p>Comprehensive protection across all biometric authentication methods</p>
+            </div>
+            
+            <div class="biometric-cards">
+                <div class="biometric-card">
+                    <div class="biometric-image">
+                        <img src="https://placehold.co/400x300/0d47a1/ffffff?text=Fingerprint+Analysis" alt="Fingerprint Analysis">
+                    </div>
+                    <div class="biometric-content">
+                        <h3>Fingerprint Spoofing Detection</h3>
+                        <p>Upload fingerprint images for liveness detection. Our system analyzes ridge patterns, minutiae points, and texture characteristics to detect synthetic fingerprints, silicone molds, and printed patterns.</p>
+                    </div>
                 </div>
-                <div class="tip-card">
-                    <h3>Use Grayscale Mode</h3>
-                    <p>Switching your display to grayscale makes screens less stimulating and can reduce your desire to endlessly scroll.</p>
+                
+                <div class="biometric-card">
+                    <div class="biometric-image">
+                        <img src="https://placehold.co/400x300/0d47a1/ffffff?text=Facial+Recognition" alt="Facial Recognition">
+                    </div>
+                    <div class="biometric-content">
+                        <h3>Face Anti-Spoofing</h3>
+                        <p>Real-time webcam analysis for presentation attacks. Detect photo/video replay attacks, 3D masks, and analyze eye blink patterns and micro-movements for liveness verification.</p>
+                    </div>
                 </div>
-                <div class="tip-card">
-                    <h3>Create Phone-Free Zones</h3>
-                    <p>Keep certain areas of your home, like the bedroom, completely free from screens to improve sleep and relaxation.</p>
+                
+                <div class="biometric-card">
+                    <div class="biometric-image">
+                        <img src="https://placehold.co/400x300/0d47a1/ffffff?text=Voice+Analysis" alt="Voice Analysis">
+                    </div>
+                    <div class="biometric-content">
+                        <h3>Voice Spoofing Detection</h3>
+                        <p>Audio file upload and real-time microphone analysis. Detect deepfake voices, replay attacks, and verify speaker identity using spectral analysis and vocal tract modeling.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>99.2%</h3>
+                    <p>Detection Accuracy</p>
+                </div>
+                <div class="stat-item">
+                    <h3>&lt;1.5%</h3>
+                    <p>False Positive Rate</p>
+                </div>
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Enterprise Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10M+</h3>
+                    <p>Daily Verifications</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Secure Your Biometric Systems?</h2>
+                <p>Join thousands of organizations that trust our platform to protect their authentication systems from spoofing attacks.</p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                    <a href="#" class="btn btn-outline">Contact Sales</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="about">
+    <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>About Us</h3>
-                    <p>ScreenTime Manager is dedicated to helping people build healthier relationships with technology through awareness and intentional use.</p>
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>BioShield</h3>
+                    <p>Advanced biometric spoofing detection for the modern enterprise.</p>
                 </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <p><a href="#features">Features</a></p>
-                    <p><a href="#dashboard">Dashboard</a></p>
-                    <p><a href="#tips">Tips</a></p>
+                
+                <div class="footer-column">
+                    <h3>Solutions</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Fingerprint Protection</a></li>
+                        <li><a href="#">Facial Recognition Security</a></li>
+                        <li><a href="#">Voice Spoof Detection</a></li>
+                        <li><a href="#">API Integration</a></li>
+                    </ul>
                 </div>
-                <div class="footer-section">
-                    <h3>Contact Us</h3>
-                    <p>Email: info@screentimemanager.com</p>
-                    <p>Phone: (555) 123-4567</p>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
                 </div>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 ScreenTime Manager. All rights reserved.</p>
+            
+            <div class="copyright">
+                <p>&copy; 2023 BioShield. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Basic functionality for the dashboard
+        // Simple tab functionality for the demo section
         document.addEventListener('DOMContentLoaded', function() {
-            // Timer functionality
-            const startTimerBtn = document.getElementById('start-timer');
-            let timerActive = false;
-            let timerInterval;
+            const tabs = document.querySelectorAll('.demo-tab');
             
-            startTimerBtn.addEventListener('click', function() {
-                if (!timerActive) {
-                    timerActive = true;
-                    startTimerBtn.textContent = 'Stop Focus Timer';
-                    startTimerBtn.style.backgroundColor = '#dc3545';
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    tabs.forEach(t => t.classList.remove('active'));
                     
-                    // Simulate timer functionality
-                    let minutes = 0;
-                    timerInterval = setInterval(function() {
-                        minutes++;
-                        // In a real app, this would update a timer display
-                    }, 60000);
-                } else {
-                    timerActive = false;
-                    startTimerBtn.textContent = 'Start Focus Timer';
-                    startTimerBtn.style.backgroundColor = '';
-                    clearInterval(timerInterval);
-                    alert('Focus session completed! You focused for 25 minutes.');
-                }
-            });
-            
-            // Set goal button
-            const setGoalBtn = document.getElementById('set-goal');
-            setGoalBtn.addEventListener('click', function() {
-                const newGoal = prompt('Enter your daily screen time goal in hours:', '4');
-                if (newGoal && !isNaN(newGoal)) {
-                    alert(`Daily goal set to ${newGoal} hours!`);
-                }
-            });
-            
-            // View report button
-            const viewReportBtn = document.getElementById('view-report');
-            viewReportBtn.addEventListener('click', function() {
-                alert('Weekly report feature would show detailed analytics here.');
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // In a real implementation, this would change the content
+                    // For this example, we'll just show an alert
+                    alert('In a full implementation, this would switch to ' + tab.textContent + ' content');
+                });
             });
         });
     </script>
 </body>
-</html> 
+</html>
